@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Training outputs
+out/
+*.pt
+*.bin
+*.safetensors
+*.ckpt
+
+# Logs
+*.log
+*.jsonl.bak
+
+# IDE
+.vscode/
+.idea/
+.DS_Store
+
+# Jupyter
+.ipynb_checkpoints/
+
+# HuggingFace cache (本地缓存别传上去)
+.cache/
+hf_cache/

@@ -1,0 +1,29 @@
+# mini-coder-grpo 默认配置
+# 设计目标：CPU 也能跑通 pipeline，验证完整训练循环的正确性。
+# 真正训练时把 model_name 换成 Qwen/Qwen2.5-Coder-0.5B，data_path 指到 HumanEval/MBPP。
+
+model:
+  name: "gpt2"             # 124M，CPU 可跑；正式训练改成 Qwen2.5-Coder-0.5B
+  dtype: "float32"
+
+data:
+  path: "data/toy_problems.jsonl"
+  max_problems: 5          # 演示用，只用前 N 道题循环训练
+
+train:
+  num_updates: 20          # 总训练步数
+  group_size: 4            # G：每个 prompt 采样多少条候选解
+  ppo_epochs: 2            # 同一批数据复用几次
+  clip_eps: 0.2            # PPO clip 范围
+  kl_beta: 0.02            # KL 惩罚系数
+  lr: 5.0e-6
+  max_new_tokens: 64       # 生成代码的最大长度（demo 用，正式训改大）
+  temperature: 1.0
+  loss_norm: "token"       # "token" = DAPO 风格；"response" = 原生 GRPO
+  seed: 0
+
+sandbox:
+  timeout_sec: 3
+  mem_limit_mb: 256
+
+output_dir: "out"
